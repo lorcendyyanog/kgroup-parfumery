@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kgroup Parfumery — La Senteur du Luxe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #f5f0e8;
+    --beige: #e8dfc8;
+    --sand: #d4c4a0;
+    --green-deep: #2d4a2d;
+    --green-mid: #3d6b3d;
+    --green-light: #5a8c5a;
+    --green-pale: #a8c8a8;
+    --brown: #6b4f2a;
+    --text: #2a2a20;
+    --text-light: #5a5a48;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Jost', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* NAVIGATION */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    padding: 20px 60px;
+    display: flex; align-items: center; justify-content: space-between;
+    background: rgba(245, 240, 232, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(90,140,90,0.15);
+    transition: all 0.3s;
+  }
+
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--green-deep);
+    letter-spacing: 0.05em;
+    text-decoration: none;
+  }
+  .nav-logo span { font-style: italic; font-weight: 300; color: var(--green-mid); }
+
+  .nav-links { display: flex; gap: 40px; list-style: none; }
+  .nav-links a {
+    text-decoration: none;
+    font-size: 0.78rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-light);
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--green-deep); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 80px;
+    overflow: hidden;
+  }
+
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 60px 80px 80px;
+    position: relative;
+  }
+
+  .hero-tag {
+    font-size: 0.72rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--green-mid);
+    margin-bottom: 24px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .hero-tag::before { content: ''; display: block; width: 32px; height: 1px; background: var(--green-mid); }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 5vw, 5rem);
+    font-weight: 300;
+    line-height: 1.05;
+    color: var(--green-deep);
+    margin-bottom: 28px;
+  }
+  .hero-title em { font-style: italic; color: var(--green-mid); }
+
+  .hero-sub {
+    font-size: 0.9rem;
+    color: var(--text-light);
+    line-height: 1.8;
+    max-width: 400px;
+    margin-bottom: 48px;
+    font-weight: 300;
+  }
+
+  .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; }
+
+  .btn-primary {
+    padding: 14px 36px;
+    background: var(--green-deep);
+    color: var(--cream);
+    text-decoration: none;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    transition: all 0.3s;
+    border: 1px solid var(--green-deep);
+  }
+  .btn-primary:hover { background: var(--green-mid); border-color: var(--green-mid); }
+
+  .btn-secondary {
+    padding: 14px 36px;
+    border: 1px solid var(--green-deep);
+    color: var(--green-deep);
+    text-decoration: none;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    transition: all 0.3s;
+  }
+  .btn-secondary:hover { background: var(--green-deep); color: var(--cream); }
+
+  .hero-right {
+    position: relative;
+    background: linear-gradient(135deg, var(--green-deep) 0%, var(--green-mid) 60%, var(--green-light) 100%);
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+
+  .hero-right::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  .hero-bottle {
+    position: relative; z-index: 1;
+    text-align: center;
+    animation: float 4s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-18px); }
+  }
+
+  .hero-bottle-icon {
+    font-size: 12rem;
+    line-height: 1;
+    filter: drop-shadow(0 30px 60px rgba(0,0,0,0.3));
+  }
+
+  .hero-bottle-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    color: rgba(255,255,255,0.7);
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    margin-top: 20px;
+    font-style: italic;
+  }
+
+  .hero-stats {
+    position: absolute; bottom: 40px; left: 0; right: 0;
+    display: flex; justify-content: center; gap: 60px;
+  }
+
+  .stat { text-align: center; }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    font-weight: 300;
+    color: white;
+  }
+  .stat-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.6);
+    margin-top: 4px;
+  }
+
+  /* SECTION BASE */
+  section { padding: 100px 80px; }
+
+  .section-tag {
+    font-size: 0.72rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--green-mid);
+    margin-bottom: 16px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .section-tag::before { content: ''; display: block; width: 32px; height: 1px; background: var(--green-mid); }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 3.5vw, 3.5rem);
+    font-weight: 300;
+    color: var(--green-deep);
+    line-height: 1.1;
+    margin-bottom: 20px;
+  }
+  .section-title em { font-style: italic; }
+
+  /* ABOUT */
+  #about {
+    background: var(--green-deep);
+    color: white;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    padding: 100px 80px;
+  }
+
+  #about .section-tag { color: var(--green-pale); }
+  #about .section-tag::before { background: var(--green-pale); }
+  #about .section-title { color: white; }
+
+  .about-text {
+    font-size: 1rem;
+    line-height: 1.9;
+    color: rgba(255,255,255,0.75);
+    font-weight: 300;
+    margin-bottom: 32px;
+  }
+
+  .values-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+
+  .value-card {
+    padding: 24px;
+    border: 1px solid rgba(255,255,255,0.15);
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s;
+  }
+  .value-card:hover { border-color: var(--green-pale); background: rgba(255,255,255,0.05); }
+
+  .value-icon { font-size: 1.8rem; margin-bottom: 10px; }
+  .value-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: white;
+    margin-bottom: 8px;
+  }
+  .value-desc { font-size: 0.82rem; color: rgba(255,255,255,0.6); line-height: 1.6; }
+
+  .about-visual {
+    position: relative;
+    display: flex; flex-direction: column; gap: 20px;
+  }
+
+  .about-quote {
+    padding: 40px;
+    background: rgba(255,255,255,0.06);
+    border-left: 3px solid var(--green-pale);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-style: italic;
+    font-weight: 300;
+    color: rgba(255,255,255,0.9);
+    line-height: 1.5;
+  }
+
+  /* CATALOGUE */
+  #catalogue { background: var(--cream); }
+
+  .catalogue-header {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    margin-bottom: 60px;
+  }
+
+  .filter-tabs { display: flex; gap: 0; }
+
+  .tab {
+    padding: 10px 28px;
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    cursor: pointer;
+    border: 1px solid var(--green-deep);
+    background: transparent;
+    color: var(--green-deep);
+    transition: all 0.2s;
+    font-family: 'Jost', sans-serif;
+  }
+  .tab:first-child { border-right: none; }
+  .tab:last-child { border-left: none; }
+  .tab.active, .tab:hover { background: var(--green-deep); color: var(--cream); }
+
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 32px;
+  }
+
+  .product-card {
+    background: white;
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+    cursor: pointer;
+    position: relative;
+  }
+  .product-card:hover { transform: translateY(-6px); box-shadow: 0 20px 60px rgba(45,74,45,0.15); }
+
+  .product-img {
+    height: 220px;
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .product-img.bg-homme { background: linear-gradient(135deg, #2d4a2d, #3d6b3d); }
+  .product-img.bg-femme { background: linear-gradient(135deg, #4a2d3a, #7a4a5a); }
+  .product-img.bg-unisex { background: linear-gradient(135deg, #2d3a4a, #3d5a6b); }
+  .product-img.bg-kgroup { background: linear-gradient(135deg, #3d4a2d, #5a6b3d); }
+
+  .product-emoji { font-size: 4rem; filter: drop-shadow(0 8px 20px rgba(0,0,0,0.3)); }
+
+  .product-ref {
+    position: absolute; top: 12px; left: 12px;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    background: rgba(255,255,255,0.2);
+    color: white;
+    padding: 4px 10px;
+    backdrop-filter: blur(4px);
+  }
+
+  .product-badge {
+    position: absolute; top: 12px; right: 12px;
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    background: rgba(255,255,255,0.95);
+    color: var(--green-deep);
+    padding: 4px 10px;
+    font-weight: 500;
+  }
+
+  .product-info { padding: 24px; }
+
+  .product-brand {
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--green-mid);
+    margin-bottom: 6px;
+  }
+
+  .product-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--green-deep);
+    margin-bottom: 10px;
+  }
+
+  .product-notes {
+    font-size: 0.78rem;
+    color: var(--text-light);
+    line-height: 1.5;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--beige);
+    margin-bottom: 16px;
+  }
+
+  .product-footer { display: flex; justify-content: space-between; align-items: center; }
+
+  .product-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    color: var(--green-deep);
+    font-weight: 600;
+  }
+
+  .btn-add {
+    padding: 8px 20px;
+    background: var(--green-deep);
+    color: white;
+    border: none;
+    font-size: 0.68rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s;
+    font-family: 'Jost', sans-serif;
+  }
+  .btn-add:hover { background: var(--green-mid); }
+
+  /* BLOG */
+  #blog { background: var(--beige); }
+
+  .blog-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 60px; }
+
+  .blog-card { background: white; overflow: hidden; transition: transform 0.3s; }
+  .blog-card:hover { transform: translateY(-4px); }
+
+  .blog-img {
+    height: 180px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 3.5rem;
+  }
+  .blog-img-1 { background: linear-gradient(135deg, var(--green-deep), #5a8c5a); }
+  .blog-img-2 { background: linear-gradient(135deg, #6b4f2a, #a87848); }
+  .blog-img-3 { background: linear-gradient(135deg, #2d3a6b, #5a6ba8); }
+
+  .blog-info { padding: 24px; }
+
+  .blog-cat {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--green-mid);
+    margin-bottom: 10px;
+  }
+
+  .blog-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--green-deep);
+    line-height: 1.3;
+    margin-bottom: 12px;
+  }
+
+  .blog-excerpt { font-size: 0.82rem; color: var(--text-light); line-height: 1.7; }
+
+  .blog-link {
+    display: inline-block;
+    margin-top: 16px;
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--green-deep);
+    text-decoration: none;
+    border-bottom: 1px solid var(--green-deep);
+    padding-bottom: 2px;
+  }
+
+  /* CONTACT */
+  #contact {
+    background: var(--cream);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .contact-info { }
+
+  .contact-item {
+    display: flex; gap: 16px; align-items: flex-start;
+    margin-bottom: 32px;
+    padding-bottom: 32px;
+    border-bottom: 1px solid var(--beige);
+  }
+
+  .contact-icon {
+    width: 44px; height: 44px;
+    background: var(--green-deep);
+    display: flex; align-items: center; justify-content: center;
+    color: white; font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+
+  .contact-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--green-mid);
+    margin-bottom: 4px;
+  }
+  .contact-value { font-size: 0.95rem; color: var(--text); font-weight: 400; }
+
+  .newsletter-form { background: var(--green-deep); padding: 48px; }
+
+  .form-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem;
+    font-weight: 300;
+    color: white;
+    margin-bottom: 8px;
+  }
+  .form-sub { font-size: 0.82rem; color: rgba(255,255,255,0.6); margin-bottom: 32px; line-height: 1.6; }
+
+  .form-group { margin-bottom: 16px; }
+
+  .form-input {
+    width: 100%;
+    padding: 14px 18px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: white;
+    font-size: 0.88rem;
+    font-family: 'Jost', sans-serif;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .form-input::placeholder { color: rgba(255,255,255,0.4); }
+  .form-input:focus { border-color: var(--green-pale); }
+
+  .form-btn {
+    width: 100%;
+    padding: 16px;
+    background: var(--cream);
+    color: var(--green-deep);
+    border: none;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    cursor: pointer;
+    font-family: 'Jost', sans-serif;
+    font-weight: 500;
+    transition: all 0.2s;
+    margin-top: 8px;
+  }
+  .form-btn:hover { background: var(--green-pale); }
+
+  /* FOOTER */
+  footer {
+    background: var(--text);
+    padding: 60px 80px 30px;
+    color: rgba(255,255,255,0.6);
+  }
+
+  .footer-top {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 60px;
+    padding-bottom: 40px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    margin-bottom: 30px;
+  }
+
+  .footer-brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    color: white;
+    font-weight: 600;
+    margin-bottom: 16px;
+  }
+  .footer-desc { font-size: 0.82rem; line-height: 1.7; max-width: 300px; }
+
+  .footer-col h4 {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: white;
+    margin-bottom: 20px;
+  }
+
+  .footer-col a {
+    display: block;
+    color: rgba(255,255,255,0.5);
+    text-decoration: none;
+    font-size: 0.85rem;
+    margin-bottom: 10px;
+    transition: color 0.2s;
+  }
+  .footer-col a:hover { color: var(--green-pale); }
+
+  .footer-bottom {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 0.75rem;
+  }
+
+  .socials { display: flex; gap: 16px; }
+  .social-btn {
+    width: 36px; height: 36px;
+    border: 1px solid rgba(255,255,255,0.2);
+    display: flex; align-items: center; justify-content: center;
+    color: rgba(255,255,255,0.6);
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: all 0.2s;
+  }
+  .social-btn:hover { border-color: var(--green-pale); color: var(--green-pale); }
+
+  /* HIDDEN products */
+  .product-card[data-cat] { display: none; }
+  .product-card[data-cat].visible { display: block; }
+
+  /* ANIMATIONS */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .fade-in.visible { opacity: 1; transform: none; }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { min-height: 400px; }
+    section, #about, #contact { padding: 60px 24px; }
+    .hero-left { padding: 60px 24px; }
+    #about, #contact { grid-template-columns: 1fr; gap: 40px; }
+    .blog-grid { grid-template-columns: 1fr; }
+    .footer-top { grid-template-columns: 1fr; gap: 32px; }
+    .values-grid { grid-template-columns: 1fr; }
+    .catalogue-header { flex-direction: column; align-items: flex-start; gap: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav>
+  <a href="#" class="nav-logo">Kgroup <span>Parfumery</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">À Propos</a></li>
+    <li><a href="#catalogue">Catalogue</a></li>
+    <li><a href="#blog">Blog</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-left">
+    <p class="hero-tag">Catalogue 2025</p>
+    <h1 class="hero-title">
+      L'art des <em>fragrances</em><br>africaines & mondiales
+    </h1>
+    <p class="hero-sub">
+      Des parfums exclusifs inspirés par la richesse des cultures africaines et mondiales. Chaque flacon raconte une histoire, chaque fragrance révèle votre essence.
+    </p>
+    <div class="hero-btns">
+      <a href="#catalogue" class="btn-primary">Découvrir le catalogue</a>
+      <a href="#about" class="btn-secondary">Notre histoire</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-bottle">
+      <div class="hero-bottle-icon">🫧</div>
+      <p class="hero-bottle-text">Votre fragrance, notre signature</p>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num">90+</div>
+        <div class="stat-label">Fragrances</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">3</div>
+        <div class="stat-label">Collections</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">2</div>
+        <div class="stat-label">Pays</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="fade-in">
+    <p class="section-tag">Qui sommes-nous</p>
+    <h2 class="section-title">L'art de la parfumerie,<br><em>notre passion</em></h2>
+    <p class="about-text">
+      Kgroup Parfumery est une marque passionnée par l'expression de la personnalité à travers des fragrances uniques. Nous explorons les richesses olfactives du monde en fusionnant tradition africaine et innovation moderne.
+    </p>
+    <p class="about-text">
+      Notre mission : proposer des parfums exclusifs — masculins, féminins ou unisexes — qui permettent à chaque individu de se définir par une fragrance qui lui est propre.
+    </p>
+    <div class="values-grid">
+      <div class="value-card">
+        <div class="value-icon">🌿</div>
+        <div class="value-title">Authenticité</div>
+        <div class="value-desc">Chaque parfum raconte une histoire véritable, inspirée de nos racines culturelles, avec une touche moderne.</div>
+      </div>
+      <div class="value-card">
+        <div class="value-icon">✨</div>
+        <div class="value-title">Excellence</div>
+        <div class="value-desc">Des parfums d'exception, en garantissant la qualité à chaque étape, de la conception à la fabrication.</div>
+      </div>
+      <div class="value-card">
+        <div class="value-icon">🎨</div>
+        <div class="value-title">Passion</div>
+        <div class="value-desc">Chaque parfum est une œuvre d'art, conçue avec amour et dévouement pour offrir une expérience inoubliable.</div>
+      </div>
+      <div class="value-card">
+        <div class="value-icon">🌍</div>
+        <div class="value-title">Héritage</div>
+        <div class="value-desc">Inspirés par la richesse des cultures africaines et mondiales, nos créations portent l'âme de deux continents.</div>
+      </div>
+    </div>
+  </div>
+  <div class="about-visual fade-in">
+    <div class="about-quote">
+      "Laissez chaque goutte révéler votre essence unique, avec des fragrances intemporelles qui marient élégance et authenticité."
+    </div>
+  </div>
+</section>
+
+<!-- CATALOGUE -->
+<section id="catalogue">
+  <div class="catalogue-header fade-in">
+    <div>
+      <p class="section-tag">Notre sélection</p>
+      <h2 class="section-title">Le <em>Catalogue</em> 2025</h2>
+    </div>
+    <div class="filter-tabs">
+      <button class="tab active" onclick="filterProducts('homme', this)">Homme</button>
+      <button class="tab" onclick="filterProducts('femme', this)">Femme</button>
+      <button class="tab" onclick="filterProducts('unisex', this)">Unisexe</button>
+    </div>
+  </div>
+
+  <div class="products-grid" id="products-grid">
+
+    <!-- HOMME -->
+    <div class="product-card visible" data-cat="homme">
+      <div class="product-img bg-kgroup"><div class="product-emoji">🌿</div><span class="product-ref">KG-H01</span><span class="product-badge">Kgroup Exclusif</span></div>
+      <div class="product-info"><div class="product-brand">Kgroup Parfumery</div><div class="product-name">Essence d'Ébène</div><div class="product-notes">🎋 Boisé · Épicé — Une fragrance puissante évoquant les forêts profondes d'Afrique.</div><div class="product-footer"><span class="product-price">Sur devis</span><button class="btn-add">Commander</button></div></div>
+    </div>
+    <div class="product-card visible" data-cat="homme">
+      <div class="product-img bg-kgroup"><div class="product-emoji">☀️</div><span class="product-ref">KG-H02</span><span class="product-badge">Kgroup Exclusif</span></div>
+      <div class="product-info"><div class="product-brand">Kgroup Parfumery</div><div class="product-name">Lumière du Sahel</div><div class="product-notes">🌬️ Frais · Terreux — La fraîcheur des plaines du Sahel au lever du soleil.</div><div class="product-footer"><span class="product-price">Sur devis</span><button class="btn-add">Commander</button></div></div>
+    </div>
+    <div class="product-card visible" data-cat="homme">
+      <div class="product-img bg-kgroup"><div class="product-emoji">🌑</div><span class="product-ref">KG-H03</span><span class="product-badge">Kgroup Exclusif</span></div>
+      <div class="product-info"><div class="product-brand">Kgroup Parfumery</div><div class="product-name">Baobab Noir</div><div class="product-notes">🌳 Résineux · Musqué — L'âme majestueuse du baobab ancestral.</div><div class="product-footer"><span class="product-price">Sur devis</span><button class="btn-add">Commander</button></div></div>
+    </div>
+    <div class="product-card visible" data-cat="homme">
+      <div class="product-img bg-kgroup"><div class="product-emoji">🏜️</div><span class="product-ref">KG-H04</span><span class="product-badge">Kgroup Exclusif</span></div>
+      <div class="product-info"><div class="product-brand">Kgroup Parfumery</div><div class="product-name">Zéphyr d'Oasis</div><div class="product-notes">💨 Frais · Vibrant — Un souffle léger et vivifiant au cœur du désert.</div><div class="product-footer"><span class="product-price">Sur devis</span><button class="btn-add">Commander</button></div></div>
+    </div>
+    <div class="product-card visible" data-cat="homme">
+      <div class="product-img bg-kgroup"><div class="product-emoji">🌲</div><span class="product-ref">KG-H05</span><span class="product-badge">Kgroup Exclusif</span></div>
+      <div class="product-info"><div class="product-brand">Kgroup Parfumery</div><div class="product-name">Forêt d'Obsidienne</div><div class="product-notes">🖤 Cuir · Patchouli — Une forêt mystérieuse aux reflets sombres et envoûtants.</div><div class="product-footer"><span class="product-price">Sur devis</span><button class="btn-add">Commander</button></div></div>
+    </div>
+    <div class="product-card visible" data-cat="homme">
+      <div class="product-img bg-homme"><div class="product-emoji">🪨</div><span class="product-ref">DI-H08</span></div>
+      <div class="product-info"><div class="product-brand">Dior</div><div class="product-name">Sauvage</div><div class="product-notes">🍋 Bergamote · Ambroxan — Brut, noble et libre comme les grands espaces.</div><div class="product-footer"><span class="product-price">Sur devis</span><button class="btn-add">Commander</button></div></div>
+    </div>
+    <div class="product-card visible" data-cat="homme">
+      <div class="product-img bg-homme"><div class="product-emoji">💎</div><span class="product-ref">CH-H09</span></div>
+      <div class="product-info"><div class="product-brand">Chanel</div><div class="product-name">Bleu de Chanel</div><div class="product-notes">🌳 Agrumes · Cèdre · Santal — L'élégance masculine par excellence.</div><div class="product-footer"><span class="product-price">Sur devis</span><button class="btn-add">Commander</button></div></div>
+    </div>
+    <div class="product-card visible" data-cat="homme">
+      <div class="product-img bg-homme"><div class="product-emoji">🌙</div><span class="product-ref">YA-H10</span></div>
+      <div class="product-info"><div class="product-brand">Yves Saint Laurent</div><div class="product-name">La Nuit de l'Homme</div><div class="product-notes">🌿 Cardamome · Lavande · Cèdre — Séduisant, sensuel et mystérieux.</div><div class="product-footer"><span class="product-price">Sur devis</span><button class="btn-add">Commander</button></div></div>
+    </div>
+    <div class="product-card visible" data-cat="homme">
+      <div class="product-img bg-homme"><div class="product-emoji">⚡</div><span class="product-ref">PA-H11</span></div>
+      <div class="product-info"><div class="product-brand">Paco Rabanne</div><div class="product-name">Invictus</div><div class="product-notes">🌊 Marin · Agrumes · Boisé — Puissant comme un champion invaincu.</div><div class="product-footer"><span class="product-price">Sur devis</span><button class="btn-add">Commander</button></div></div>
+    </div>
+
+    <!-- FEMME -->
+    <div class="product-card" data-cat="femme">
+      <div class="product-img bg-kgroup"><div class="product-emoji">🌸</div><span class="product-ref">KG-F01</span><span class="product-badge">Kgroup Exclusif</span></div>
+      <div class="product-info"><div class="product-brand">Kgroup Parfumery</div><div class="product-name">Fleur de Karité</div><div class="product-notes">🌺 Floral · Exotique · Crémeux — La douceur du karité en fleur.</div><div class="product-footer"><span class="product-price">Sur devis</span><button class="btn-add">Commander</button></div></div>
+    </div>
+    <div class="product-card" data-cat="femme">
+      <div class="product-img bg-kgroup"><div class="product-emoji">☀️</div><span class="product-ref">KG-F02</span><span class="product-badge">Kgroup Exclusif</span></div>
+      <div class="product-info"><div class="product-brand">Kgroup Parfumery</div><div class="product-name">Soleil de Kalahari</div><div class="product-notes">🌼 Vanille · Jasmin · Chaud — La chaleur enveloppante du désert du Kalahari.</div><div class="product-footer"><span class="product-price">Sur devis</span><button class="btn-add">Commander</button></div></div>
+    </div>
+    <div class="product-card" data-cat="femme">
+      <div class="product-img bg-kgroup"><div class="product-emoji">🔮</div><span class="product-ref">KG-F03</span><span class="product-badge">Kgroup Exclusif</span></div>
+      <div class="product-info"><div class="product-brand">Kgroup Parfumery</div><div class="product-name">Ivresse d'Ambre</div><div class="product-notes">🧡 Ambré · Oriental — Une ivresse dorée aux accents orientaux envoûtants.</div><div class="product-footer"><span class="product-price">Sur devis</span><button class="btn-add">Commander</button></div></div>
+    </div>
+    <div class="product-card" data-cat="femme">
+      <div class="product-img bg-kgroup"><div class="product-emoji">🌿</div><span class="product-ref">KG-F04</span><span class="product-badge">Kgroup Exclusif</span></div>
+      <div class="product-info"><div class="product-brand">Kgroup Parfumery</div><div class="product-name">Douceur d'Okoumé</div><div class="product-notes">🌳 Boisé · Floral — La tendresse boisée du bois d'Okoumé d'Afrique centrale.</div><div class="product-footer"><span class="product-price">Sur devis</span><button class="btn-add">Commander</button></div></div>
+    </div>
+    <div class="product-card" data-cat="femme">
+      <div class="product-img bg-femme"><div class="product-emoji">💐</div><span class="product-ref">CH-F08</span></div>
+      <div class="product-info"><div class="product-brand">Chanel</div><div class="product-name">Coco Mademoiselle</div><div class="product-notes">🍊 Agrumes · Patchouli · Jasmin — L'icône féminine intemporelle de la maison Chanel.</div><div class="product-footer"><span class="product-price">Sur devis</span><button class="btn-add">Commander</button></div></div>
+    </div>
+    <div class="product-card" data-cat="femme">
+      <div class="product-img bg-femme"><div class="product-emoji">🌹</div><span class="product-ref">DI-F09</span></div>
+      <div class="product-info"><div class="product-brand">Dior</div><div class="product-name">J'adore</div><div class="product-notes">🌸 Floral · Jasmin · Ylang-ylang — Un bouquet floral d'une féminité absolue.</div><div class="product-footer"><span class="product-price">Sur devis</span><button class="btn-add">Commander</button></div></div>
+    </div>
+    <div class="product-card" data-cat="femme">
+      <div class="product-img bg-femme"><div class="product-emoji">🦋</div><span class="product-ref">LA-F10</span></div>
+      <div class="product-info"><div class="product-brand">Lancôme</div><div class="product-name">La Vie est Belle</div><div class="product-notes">🍭 Gourmand · Iris · Vanille — Un hymne à la joie et à la beauté de vivre.</div><div class="product-footer"><span class="product-price">Sur devis</span><button class="btn-add">Commander</button></div></div>
+    </div>
+    <div class="product-card" data-cat="femme">
+      <div class="product-img bg-femme"><div class="product-emoji">☕</div><span class="product-ref">CA-F18</span></div>
+      <div class="product-info"><div class="product-brand">Yves Saint Laurent</div><div class="product-name">Black Opium</div><div class="product-notes">☕ Café · Vanille · Cèdre — Intense, addictif et mystérieusement séduisant.</div><div class="product-footer"><span class="product-price">Sur devis</span><button class="btn-add">Commander</button></div></div>
+    </div>
+    <div class="product-card" data-cat="femme">
+      <div class="product-img bg-femme"><div class="product-emoji">🌸</div><span class="product-ref">DI-F16</span></div>
+      <div class="product-info"><div class="product-brand">Dior</div><div class="product-name">Miss Dior</div><div class="product-notes">🌹 Rose · Agrumes · Patchouli — La romance en flacon, une déclaration d'amour.</div><div class="product-footer"><span class="product-price">Sur devis</span><button class="btn-add">Commander</button></div></div>
+    </div>
+
+    <!-- UNISEXE -->
+    <div class="product-card" data-cat="unisex">
+      <div class="product-img bg-kgroup"><div class="product-emoji">💨</div><span class="product-ref">KG-U01</span><span class="product-badge">Kgroup Exclusif</span></div>
+      <div class="product-info"><div class="product-brand">Kgroup Parfumery</div><div class="product-name">Harmattan</div><div class="product-notes">🌬️ Frais · Épuré · Boisé — Inspiré du vent africain chargé de mystère et d'horizon.</div><div class="product-footer"><span class="product-price">Sur devis</span><button class="btn-add">Commander</button></div></div>
+    </div>
+    <div class="product-card" data-cat="unisex">
+      <div class="product-img bg-kgroup"><div class="product-emoji">🤝</div><span class="product-ref">KG-U02</span><span class="product-badge">Kgroup Exclusif</span></div>
+      <div class="product-info"><div class="product-brand">Kgroup Parfumery</div><div class="product-name">Akwaba</div><div class="product-notes">🌿 Accueillant · Chaleureux — Akwaba, "bienvenue" en Akan. Une invitation à la générosité.</div><div class="product-footer"><span class="product-price">Sur devis</span><button class="btn-add">Commander</button></div></div>
+    </div>
+    <div class="product-card" data-cat="unisex">
+      <div class="product-img bg-kgroup"><div class="product-emoji">🌍</div><span class="product-ref">KG-U03</span><span class="product-badge">Kgroup Exclusif</span></div>
+      <div class="product-info"><div class="product-brand">Kgroup Parfumery</div><div class="product-name">Terre d'Afrique</div><div class="product-notes">🏔️ Terreux · Chaleureux · Épicé — L'essence de la terre rouge africaine après la pluie.</div><div class="product-footer"><span class="product-price">Sur devis</span><button class="btn-add">Commander</button></div></div>
+    </div>
+    <div class="product-card" data-cat="unisex">
+      <div class="product-img bg-unisex"><div class="product-emoji">🚬</div><span class="product-ref">TO-U08</span></div>
+      <div class="product-info"><div class="product-brand">Tom Ford</div><div class="product-name">Tobacco Vanille</div><div class="product-notes">🍂 Vanille · Tabac · Épices — La chaleur gourmande et sophistiquée de Tom Ford.</div><div class="product-footer"><span class="product-price">Sur devis</span><button class="btn-add">Commander</button></div></div>
+    </div>
+    <div class="product-card" data-cat="unisex">
+      <div class="product-img bg-unisex"><div class="product-emoji">🪵</div><span class="product-ref">MO-U09</span></div>
+      <div class="product-info"><div class="product-brand">Tom Ford</div><div class="product-name">Oud Wood</div><div class="product-notes">🌳 Oud · Bois de santal · Ambre — L'oud sublimé dans toute sa richesse orientale.</div><div class="product-footer"><span class="product-price">Sur devis</span><button class="btn-add">Commander</button></div></div>
+    </div>
+    <div class="product-card" data-cat="unisex">
+      <div class="product-img bg-unisex"><div class="product-emoji">🌊</div><span class="product-ref">BY-U11</span></div>
+      <div class="product-info"><div class="product-brand">Byredo</div><div class="product-name">Gypsy Water</div><div class="product-notes">🫧 Bergamote · Encens · Vanille — L'esprit nomade et libre de la vie bohème.</div><div class="product-footer"><span class="product-price">Sur devis</span><button class="btn-add">Commander</button></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- BLOG -->
+<section id="blog">
+  <div class="fade-in">
+    <p class="section-tag">Conseils olfactifs</p>
+    <h2 class="section-title">Le <em>Journal</em> des Fragrances</h2>
+  </div>
+  <div class="blog-grid">
+    <div class="blog-card fade-in">
+      <div class="blog-img blog-img-1">🌿</div>
+      <div class="blog-info">
+        <div class="blog-cat">Guide Olfactif</div>
+        <div class="blog-title">Comment choisir son parfum de niche ?</div>
+        <div class="blog-excerpt">Comprendre les familles olfactives, les notes de tête, de cœur et de fond pour trouver la fragrance qui vous ressemble vraiment.</div>
+        <a href="#" class="blog-link">Lire l'article</a>
+      </div>
+    </div>
+    <div class="blog-card fade-in">
+      <div class="blog-img blog-img-2">🌍</div>
+      <div class="blog-info">
+        <div class="blog-cat">Héritage Africain</div>
+        <div class="blog-title">Les trésors olfactifs d'Afrique subsaharienne</div>
+        <div class="blog-excerpt">Du bois de santal malien à l'encens éthiopien, découvrez les matières premières précieuses qui inspirent nos créations exclusives.</div>
+        <a href="#" class="blog-link">Lire l'article</a>
+      </div>
+    </div>
+    <div class="blog-card fade-in">
+      <div class="blog-img blog-img-3">💡</div>
+      <div class="blog-info">
+        <div class="blog-cat">Conseils Pratiques</div>
+        <div class="blog-title">5 astuces pour faire durer votre parfum toute la journée</div>
+        <div class="blog-excerpt">Zones de pulsation, hydratation, conservation… les secrets des experts pour maximiser la tenue de votre fragrance préférée.</div>
+        <a href="#" class="blog-link">Lire l'article</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="fade-in">
+    <p class="section-tag">Nous contacter</p>
+    <h2 class="section-title">Parlons de votre <em>fragrance</em></h2>
+    <p style="font-size:0.9rem;color:var(--text-light);line-height:1.8;margin-bottom:48px;max-width:400px;">
+      Notre équipe est à votre écoute pour toute question, conseil personnalisé ou commande. Disponible au Maroc et en Côte d'Ivoire.
+    </p>
+    <div class="contact-item">
+      <div class="contact-icon">📞</div>
+      <div>
+        <div class="contact-label">Maroc</div>
+        <div class="contact-value">(+212) 6 96 97 56 99</div>
+      </div>
+    </div>
+    <div class="contact-item">
+      <div class="contact-icon">📞</div>
+      <div>
+        <div class="contact-label">Côte d'Ivoire</div>
+        <div class="contact-value">(+225) 07 11 31 15 16</div>
+      </div>
+    </div>
+    <div class="contact-item">
+      <div class="contact-icon">📱</div>
+      <div>
+        <div class="contact-label">Réseaux sociaux</div>
+        <div class="contact-value">@Kgroupparfumery</div>
+      </div>
+    </div>
+  </div>
+  <div class="newsletter-form fade-in">
+    <h3 class="form-title">Rejoignez notre univers</h3>
+    <p class="form-sub">Inscrivez-vous à notre newsletter pour recevoir nos nouveautés, conseils olfactifs exclusifs et offres spéciales.</p>
+    <div class="form-group">
+      <input type="text" class="form-input" placeholder="Votre prénom">
+    </div>
+    <div class="form-group">
+      <input type="email" class="form-input" placeholder="Votre adresse email">
+    </div>
+    <div class="form-group">
+      <input type="text" class="form-input" placeholder="Votre pays (Maroc / Côte d'Ivoire / Autre)">
+    </div>
+    <button class="form-btn" onclick="this.textContent='✓ Merci pour votre inscription !'">S'inscrire à la newsletter</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-brand">Kgroup Parfumery</div>
+      <p class="footer-desc">La Senteur du Luxe. Des fragrances uniques inspirées de la richesse des cultures africaines et mondiales.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Navigation</h4>
+      <a href="#home">Accueil</a>
+      <a href="#about">À Propos</a>
+      <a href="#catalogue">Catalogue</a>
+      <a href="#blog">Blog</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="footer-col">
+      <h4>Collections</h4>
+      <a href="#catalogue">Parfums Homme</a>
+      <a href="#catalogue">Parfums Femme</a>
+      <a href="#catalogue">Parfums Unisexes</a>
+      <a href="#catalogue">Exclusifs Kgroup</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Kgroup Parfumery — Tous droits réservés</span>
+    <div class="socials">
+      <a href="#" class="social-btn">f</a>
+      <a href="#" class="social-btn">📸</a>
+      <a href="#" class="social-btn">TT</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // FILTER TABS
+  function filterProducts(cat, btn) {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.product-card[data-cat]').forEach(card => {
+      card.classList.toggle('visible', card.dataset.cat === cat);
+    });
+  }
+
+  // SCROLL ANIMATIONS
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
